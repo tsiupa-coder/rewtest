@@ -28,3 +28,4 @@ python app.py
 ```
 
 The app starts on `http://localhost:5000` with a local SQLite database (`todos.db`).
+
