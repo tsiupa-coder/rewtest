@@ -1,0 +1,28 @@
+name: ReviewSentry AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write  # needed to post review comments
+
+jobs:
+  review:
+    name: AI Review
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history so the action can diff the PR
+
+      - name: Run ReviewSentry
+        uses: tsiupa-coder/review-sentry@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # GitHub Models endpoint — no billing required for the free tier
+          model-provider: github-models
+          model: gpt-4o
